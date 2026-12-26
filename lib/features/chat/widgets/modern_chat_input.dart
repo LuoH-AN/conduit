@@ -3538,18 +3538,6 @@ class _ModernChatInputState extends ConsumerState<ModernChatInput>
         color: overlayColor,
         borderRadius: BorderRadius.circular(AppBorderRadius.card),
         border: Border.all(color: borderColor, width: BorderWidth.thin),
-        boxShadow: [
-          BoxShadow(
-            color: context.conduitTheme.cardShadow.withValues(
-              alpha: Theme.of(context).brightness == Brightness.dark
-                  ? 0.28
-                  : 0.16,
-            ),
-            blurRadius: 22,
-            offset: const Offset(0, 8),
-            spreadRadius: -4,
-          ),
-        ],
       ),
       child: Material(
         color: Colors.transparent,
@@ -6163,23 +6151,7 @@ class _ModernChatInputState extends ConsumerState<ModernChatInput>
     final isLight = Theme.of(context).brightness == Brightness.light;
     if (!isLight || !_isRouteVisible) return child;
     return DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius: borderRadius,
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x18000000),
-            blurRadius: 16,
-            spreadRadius: -2,
-            offset: Offset(0, 4),
-          ),
-          BoxShadow(
-            color: Color(0x0A000000),
-            blurRadius: 4,
-            spreadRadius: 0,
-            offset: Offset(0, 1),
-          ),
-        ],
-      ),
+      decoration: BoxDecoration(borderRadius: borderRadius),
       child: child,
     );
   }

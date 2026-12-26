@@ -692,18 +692,6 @@ class _ComposerAttachmentKeyboardState
           border: Border(
             top: BorderSide(color: theme.dividerColor, width: BorderWidth.thin),
           ),
-          boxShadow: [
-            BoxShadow(
-              color: theme.cardShadow.withValues(
-                alpha: Theme.of(context).brightness == Brightness.dark
-                    ? 0.22
-                    : 0.10,
-              ),
-              blurRadius: 18,
-              spreadRadius: -10,
-              offset: const Offset(0, -8),
-            ),
-          ],
         ),
         child: SafeArea(
           top: false,

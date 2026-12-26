@@ -247,13 +247,6 @@ class _IOSBannerState extends State<_IOSBanner> {
                   ? null
                   : bannerColor,
               borderRadius: BorderRadius.circular(14),
-              boxShadow: const [
-                BoxShadow(
-                  color: Color(0x26000000),
-                  blurRadius: 18,
-                  offset: Offset(0, 6),
-                ),
-              ],
             ),
             child: Stack(
               fit: StackFit.passthrough,

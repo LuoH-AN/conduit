@@ -3103,7 +3103,7 @@ class _MermaidDiagramState extends State<MermaidDiagram> {
               label: 'Open Mermaid preview',
               child: Material(
                 color: Theme.of(context).colorScheme.surface,
-                elevation: 1,
+                elevation: 0,
                 shape: RoundedRectangleBorder(
                   side: BorderSide(
                     color: Theme.of(context).dividerColor,
@@ -3437,7 +3437,7 @@ class _MermaidCanvasControlButton extends StatelessWidget {
               color: active
                   ? colorScheme.secondaryContainer
                   : colorScheme.surfaceContainerHighest,
-              elevation: Elevation.low,
+              elevation: Elevation.none,
               shape: RoundedRectangleBorder(
                 side: BorderSide(
                   color: colorScheme.outlineVariant,

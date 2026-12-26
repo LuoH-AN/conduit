@@ -506,13 +506,6 @@ class ConversationDragFeedback extends StatelessWidget {
         color: theme.surfaceContainer,
         borderRadius: borderRadius,
         border: Border.all(color: borderColor, width: BorderWidth.thin),
-        boxShadow: [
-          BoxShadow(
-            color: theme.cardShadow.withValues(alpha: 0.12),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
       ),
       child: ConversationTileContent(
         title: title,

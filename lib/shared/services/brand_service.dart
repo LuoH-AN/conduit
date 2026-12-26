@@ -86,18 +86,7 @@ class BrandService {
     }
 
     if (addShadow) {
-      iconWidget = Container(
-        decoration: BoxDecoration(
-          boxShadow: [
-            BoxShadow(
-              color: primaryBrandColor(context: context).withValues(alpha: 0.3),
-              blurRadius: size * 0.3,
-              offset: Offset(0, size * 0.1),
-            ),
-          ],
-        ),
-        child: iconWidget,
-      );
+      iconWidget = Container(decoration: BoxDecoration(), child: iconWidget);
     }
 
     return iconWidget;
@@ -135,13 +124,6 @@ class BrandService {
             : null,
         color: useGradient ? null : bgColor,
         borderRadius: BorderRadius.circular(size / 2),
-        boxShadow: [
-          BoxShadow(
-            color: primaryBrandColor(context: context).withValues(alpha: 0.3),
-            blurRadius: size * 0.2,
-            offset: Offset(0, size * 0.1),
-          ),
-        ],
       ),
       child: initials != null && initials.isNotEmpty
           ? Center(

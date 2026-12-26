@@ -1099,13 +1099,6 @@ class _EnhancedImageAttachmentState
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(AppBorderRadius.md),
         // Add subtle shadow for depth
-        boxShadow: [
-          BoxShadow(
-            color: context.conduitTheme.cardShadow.withValues(alpha: 0.1),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(AppBorderRadius.md),

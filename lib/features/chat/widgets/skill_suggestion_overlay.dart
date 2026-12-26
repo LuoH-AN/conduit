@@ -29,16 +29,6 @@ class SkillSuggestionOverlay extends StatelessWidget {
         color: context.conduitTheme.cardBackground,
         borderRadius: BorderRadius.circular(AppBorderRadius.card),
         border: Border.all(color: borderColor, width: BorderWidth.thin),
-        boxShadow: [
-          BoxShadow(
-            color: context.conduitTheme.cardShadow.withValues(
-              alpha: brightness == Brightness.dark ? 0.28 : 0.16,
-            ),
-            blurRadius: 22,
-            offset: const Offset(0, 8),
-            spreadRadius: -4,
-          ),
-        ],
       ),
       child: skills.when(
         data: (items) {

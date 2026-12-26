@@ -282,13 +282,6 @@ class _AudioRecordingOverlayState extends ConsumerState<AudioRecordingOverlay>
                                     color: Colors.red,
                                     width: 3,
                                   ),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: Colors.red.withValues(alpha: 0.4),
-                                      blurRadius: 20,
-                                      spreadRadius: 5,
-                                    ),
-                                  ],
                                 ),
                                 child: Icon(
                                   Platform.isIOS

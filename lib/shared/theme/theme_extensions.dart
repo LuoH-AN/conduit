@@ -536,33 +536,33 @@ class ShadowThemeExtension extends ThemeExtension<ShadowThemeExtension> {
   factory ShadowThemeExtension.standard() {
     return ShadowThemeExtension(
       shadow2Xs: _buildShadow(const <_ShadowSpec>[
-        _ShadowSpec(dx: 0, dy: 1, blur: 3, spread: 0, opacity: 0.05),
+        _ShadowSpec(dx: 0, dy: 1, blur: 3, spread: 0, opacity: 0),
       ]),
       shadowXs: _buildShadow(const <_ShadowSpec>[
-        _ShadowSpec(dx: 0, dy: 1, blur: 3, spread: 0, opacity: 0.05),
+        _ShadowSpec(dx: 0, dy: 1, blur: 3, spread: 0, opacity: 0),
       ]),
       shadowSm: _buildShadow(const <_ShadowSpec>[
-        _ShadowSpec(dx: 0, dy: 1, blur: 3, spread: 0, opacity: 0.10),
-        _ShadowSpec(dx: 0, dy: 1, blur: 2, spread: -1, opacity: 0.10),
+        _ShadowSpec(dx: 0, dy: 1, blur: 3, spread: 0, opacity: 0),
+        _ShadowSpec(dx: 0, dy: 1, blur: 2, spread: -1, opacity: 0),
       ]),
       shadow: _buildShadow(const <_ShadowSpec>[
-        _ShadowSpec(dx: 0, dy: 1, blur: 3, spread: 0, opacity: 0.10),
-        _ShadowSpec(dx: 0, dy: 1, blur: 2, spread: -1, opacity: 0.10),
+        _ShadowSpec(dx: 0, dy: 1, blur: 3, spread: 0, opacity: 0),
+        _ShadowSpec(dx: 0, dy: 1, blur: 2, spread: -1, opacity: 0),
       ]),
       shadowMd: _buildShadow(const <_ShadowSpec>[
-        _ShadowSpec(dx: 0, dy: 1, blur: 3, spread: 0, opacity: 0.10),
-        _ShadowSpec(dx: 0, dy: 2, blur: 4, spread: -1, opacity: 0.10),
+        _ShadowSpec(dx: 0, dy: 1, blur: 3, spread: 0, opacity: 0),
+        _ShadowSpec(dx: 0, dy: 2, blur: 4, spread: -1, opacity: 0),
       ]),
       shadowLg: _buildShadow(const <_ShadowSpec>[
-        _ShadowSpec(dx: 0, dy: 1, blur: 3, spread: 0, opacity: 0.10),
-        _ShadowSpec(dx: 0, dy: 4, blur: 6, spread: -1, opacity: 0.10),
+        _ShadowSpec(dx: 0, dy: 1, blur: 3, spread: 0, opacity: 0),
+        _ShadowSpec(dx: 0, dy: 4, blur: 6, spread: -1, opacity: 0),
       ]),
       shadowXl: _buildShadow(const <_ShadowSpec>[
-        _ShadowSpec(dx: 0, dy: 1, blur: 3, spread: 0, opacity: 0.10),
-        _ShadowSpec(dx: 0, dy: 8, blur: 10, spread: -1, opacity: 0.10),
+        _ShadowSpec(dx: 0, dy: 1, blur: 3, spread: 0, opacity: 0),
+        _ShadowSpec(dx: 0, dy: 8, blur: 10, spread: -1, opacity: 0),
       ]),
       shadow2Xl: _buildShadow(const <_ShadowSpec>[
-        _ShadowSpec(dx: 0, dy: 1, blur: 3, spread: 0, opacity: 0.25),
+        _ShadowSpec(dx: 0, dy: 1, blur: 3, spread: 0, opacity: 0),
       ]),
     );
   }
@@ -890,11 +890,11 @@ class AppBorderRadius {
   static const double round = 999.0;
 
   // Enhanced radius values for specific components with better hierarchy
-  static const double button = 12.0;
-  static const double card = 16.0;
-  static const double input = 12.0;
-  static const double modal = 20.0;
-  static const double messageBubble = 12.0;
+  static const double button = 14.0;
+  static const double card = 20.0;
+  static const double input = 16.0;
+  static const double modal = 24.0;
+  static const double messageBubble = 18.0;
   static const double navigation = 12.0;
   static const double avatar = 50.0;
   static const double badge = 20.0;
@@ -912,9 +912,9 @@ class AppBorderRadius {
   static const double chatBubble = 20.0;
   static const double actionButton = 14.0;
   static const double floatingButton = 28.0;
-  static const double bottomSheet = 24.0;
-  static const double dialog = 16.0;
-  static const double snackbar = 8.0;
+  static const double bottomSheet = 28.0;
+  static const double dialog = 20.0;
+  static const double snackbar = 12.0;
 
   // Enhanced radius values for better visual hierarchy
   static const double micro = 2.0;
@@ -984,17 +984,8 @@ class ConduitShadows {
   static List<BoxShadow> glow(BuildContext context) =>
       glowWithTokens(context.colorTokens);
 
-  static List<BoxShadow> glowWithTokens(AppColorTokens tokens) {
-    final double alpha = tokens.brightness == Brightness.light ? 0.25 : 0.35;
-    return [
-      BoxShadow(
-        color: tokens.brandTone60.withValues(alpha: alpha),
-        blurRadius: 20,
-        offset: const Offset(0, 0),
-        spreadRadius: 0,
-      ),
-    ];
-  }
+  static List<BoxShadow> glowWithTokens(AppColorTokens tokens) =>
+      const <BoxShadow>[];
 
   static List<BoxShadow> card(BuildContext context) => _shadow(
     context.colorTokens,
@@ -1087,26 +1078,14 @@ class ConduitShadows {
     offset: const Offset(0, 8),
   );
 
+  // The UI carries depth with layered surfaces and hairline borders, not
+  // shadows, so every named shadow resolves to none.
   static List<BoxShadow> _shadow(
     AppColorTokens tokens, {
     required double opacity,
     required double blurRadius,
     required Offset offset,
-  }) {
-    return [
-      BoxShadow(
-        color: _overlayColor(tokens, opacity),
-        blurRadius: blurRadius,
-        offset: offset,
-        spreadRadius: 0,
-      ),
-    ];
-  }
-
-  static Color _overlayColor(AppColorTokens tokens, double alpha) {
-    final Color base = tokens.overlayStrong.withValues(alpha: 1.0);
-    return base.withValues(alpha: alpha.clamp(0.0, 1.0));
-  }
+  }) => const <BoxShadow>[];
 }
 
 @immutable
@@ -1367,49 +1346,49 @@ class AppTypography {
     displayLargeStyle: TextStyle(
       fontSize: 57,
       fontWeight: FontWeight.w400,
-      letterSpacing: 0,
+      letterSpacing: -0.8,
       height: 1.12,
     ),
     displayMediumStyle: TextStyle(
       fontSize: 45,
       fontWeight: FontWeight.w400,
-      letterSpacing: 0,
+      letterSpacing: -0.6,
       height: 1.16,
     ),
     displaySmallStyle: TextStyle(
       fontSize: 36,
       fontWeight: FontWeight.w400,
-      letterSpacing: 0,
+      letterSpacing: -0.5,
       height: 1.22,
     ),
     headlineLargeStyle: TextStyle(
       fontSize: 32,
       fontWeight: FontWeight.w400,
-      letterSpacing: 0,
+      letterSpacing: -0.5,
       height: 1.25,
     ),
     headlineMediumStyle: TextStyle(
       fontSize: 28,
       fontWeight: FontWeight.w400,
-      letterSpacing: 0,
+      letterSpacing: -0.4,
       height: 1.29,
     ),
     headlineSmallStyle: TextStyle(
       fontSize: 24,
       fontWeight: FontWeight.w400,
-      letterSpacing: 0,
+      letterSpacing: -0.3,
       height: 1.33,
     ),
     titleLargeStyle: TextStyle(
       fontSize: 22,
       fontWeight: FontWeight.w400,
-      letterSpacing: 0,
+      letterSpacing: -0.3,
       height: 1.27,
     ),
     titleMediumStyle: TextStyle(
       fontSize: 16,
       fontWeight: FontWeight.w500,
-      letterSpacing: 0,
+      letterSpacing: -0.2,
       height: 1.5,
     ),
     titleSmallStyle: TextStyle(
@@ -1481,49 +1460,49 @@ class AppTypography {
     displayLargeStyle: TextStyle(
       fontSize: 34,
       fontWeight: FontWeight.w700,
-      letterSpacing: 0,
+      letterSpacing: -0.8,
       height: 1.21,
     ),
     displayMediumStyle: TextStyle(
       fontSize: 28,
       fontWeight: FontWeight.w400,
-      letterSpacing: 0,
+      letterSpacing: -0.6,
       height: 1.21,
     ),
     displaySmallStyle: TextStyle(
       fontSize: 24,
       fontWeight: FontWeight.w600,
-      letterSpacing: 0,
+      letterSpacing: -0.5,
       height: 1.25,
     ),
     headlineLargeStyle: TextStyle(
       fontSize: 22,
       fontWeight: FontWeight.w600,
-      letterSpacing: 0,
+      letterSpacing: -0.5,
       height: 1.27,
     ),
     headlineMediumStyle: TextStyle(
       fontSize: 20,
       fontWeight: FontWeight.w600,
-      letterSpacing: 0,
+      letterSpacing: -0.4,
       height: 1.25,
     ),
     headlineSmallStyle: TextStyle(
       fontSize: 17,
       fontWeight: FontWeight.w600,
-      letterSpacing: 0,
+      letterSpacing: -0.3,
       height: 1.29,
     ),
     titleLargeStyle: TextStyle(
       fontSize: 17,
       fontWeight: FontWeight.w600,
-      letterSpacing: 0,
+      letterSpacing: -0.3,
       height: 1.29,
     ),
     titleMediumStyle: TextStyle(
       fontSize: 15,
       fontWeight: FontWeight.w400,
-      letterSpacing: 0,
+      letterSpacing: -0.2,
       height: 1.33,
     ),
     titleSmallStyle: TextStyle(

@@ -480,18 +480,6 @@ class _NotesListPageState extends ConsumerState<NotesListPage> {
                 color: sidebarTheme.border.withValues(alpha: 0.15),
                 width: BorderWidth.thin,
               ),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.04),
-                  blurRadius: 8,
-                  offset: const Offset(0, 2),
-                ),
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.02),
-                  blurRadius: 4,
-                  offset: const Offset(0, 1),
-                ),
-              ],
             ),
             child: Padding(
               padding: const EdgeInsets.all(Spacing.md),

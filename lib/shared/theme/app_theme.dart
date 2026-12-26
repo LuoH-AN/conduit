@@ -148,6 +148,7 @@ class AppTheme {
         systemOverlayStyle: systemUiOverlayStyleForBrightness(brightness),
       ),
       bottomSheetTheme: BottomSheetThemeData(
+        elevation: Elevation.none,
         backgroundColor: surfaces.card,
         modalBackgroundColor: surfaces.card,
         surfaceTintColor: surfaces.card,
@@ -161,7 +162,7 @@ class AppTheme {
       ),
       cardTheme: CardThemeData(
         color: surfaces.card,
-        elevation: Elevation.low,
+        elevation: Elevation.none,
         shape: RoundedRectangleBorder(
           borderRadius: shapes.large,
           side: BorderSide(color: surfaces.border),
@@ -176,8 +177,11 @@ class AppTheme {
           color: conduitExtension.statusPalette.info.onBase,
         ),
         actionTextColor: conduitExtension.statusPalette.info.onBase,
-        shape: RoundedRectangleBorder(borderRadius: shapes.medium),
-        elevation: Elevation.low,
+        shape: RoundedRectangleBorder(
+          borderRadius: shapes.medium,
+          side: BorderSide(color: surfaces.border),
+        ),
+        elevation: Elevation.none,
         insetPadding: const EdgeInsets.all(Spacing.md),
       ),
       inputDecorationTheme: InputDecorationTheme(
@@ -244,9 +248,12 @@ class AppTheme {
       dialogTheme: DialogThemeData(
         backgroundColor: surfaces.popover,
         surfaceTintColor: Colors.transparent,
-        elevation: Elevation.medium,
+        elevation: Elevation.none,
         shadowColor: shadows.shadowLg.first.color,
-        shape: RoundedRectangleBorder(borderRadius: shapes.large),
+        shape: RoundedRectangleBorder(
+          borderRadius: shapes.large,
+          side: BorderSide(color: surfaces.border),
+        ),
         titleTextStyle: textTheme.titleLarge?.copyWith(
           color: surfaces.popoverForeground,
         ),
@@ -267,14 +274,11 @@ class AppTheme {
       popupMenuTheme: PopupMenuThemeData(
         color: surfaces.popover,
         surfaceTintColor: Colors.transparent,
-        elevation: Elevation.high,
+        elevation: Elevation.none,
         shadowColor: shadows.shadowLg.first.color,
         shape: RoundedRectangleBorder(
           borderRadius: shapes.large,
-          side: BorderSide(
-            color: surfaces.border.withValues(alpha: 0.15),
-            width: 0.5,
-          ),
+          side: BorderSide(color: surfaces.border),
         ),
         textStyle: textTheme.bodyMedium?.copyWith(
           color: tokens.neutralOnSurface,

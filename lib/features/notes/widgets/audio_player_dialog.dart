@@ -457,13 +457,6 @@ class _AudioPlayerDialogState extends State<AudioPlayerDialog> {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: Colors.orange,
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.orange.withValues(alpha: 0.3),
-                        blurRadius: 12,
-                        spreadRadius: 2,
-                      ),
-                    ],
                   ),
                   child: Icon(
                     _isPlaying

@@ -1,0 +1,95 @@
+name: Build APK (Kenji UI fork)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/build-apk.yml'
+      - 'lib/**'
+      - 'packages/**'
+      - 'android/**'
+
+jobs:
+  build-apk:
+    name: Android foss APK (arm64)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Fetch third_party submodules
+        run: git submodule update --init --recursive --depth 1 third_party/katex third_party/mermaid
+
+      - name: Set Up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Set Up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          pub-cache: true
+
+      - name: Set Up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: native/tailscale/go.mod
+          cache-dependency-path: native/tailscale/go.sum
+
+      - name: Install Dependencies
+        run: flutter pub get
+
+      - name: Generate code (app)
+        run: dart run build_runner build
+
+      - name: Generate code (packages)
+        shell: bash
+        run: |
+          for dir in packages/* apps/*; do
+            if [ -f "$dir/pubspec.yaml" ] && grep -q '^  build_runner:' "$dir/pubspec.yaml"; then
+              echo "::group::build_runner in $dir"
+              (cd "$dir" && dart run build_runner build)
+              echo "::endgroup::"
+            fi
+          done
+
+      # Persistent release signing key, stored in repository secrets.
+      - name: Restore signing keystore
+        working-directory: android
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > conduit-release.jks
+          cat > key.properties <<EOF2
+          storeFile=../conduit-release.jks
+          storePassword=$KEYSTORE_PASSWORD
+          keyAlias=$KEY_ALIAS
+          keyPassword=$KEY_PASSWORD
+          EOF2
+
+      - name: Build FOSS APK (arm64)
+        run: flutter build apk --release --target-platform android-arm64 -P conduitPushVariant=foss
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: conduit-ui-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: Conduit UI fork build ${{ github.run_number }}
+          files: build/app/outputs/flutter-apk/app-release.apk
